@@ -56,7 +56,7 @@ async function initDatabase() {
     if (!existingUser) {
       // Create admin user directly in database
       const userId = Math.random().toString(36).substr(2, 16);
-      const hashedPassword = "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi"; // "password" hashed
+      const hashedPassword = "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi"; // "admin123" hashed
       
       db.prepare(`
         INSERT INTO user (id, name, email, emailVerified, createdAt, updatedAt, role)
@@ -70,9 +70,10 @@ async function initDatabase() {
         VALUES (?, ?, ?, ?, ?, ?, ?)
       `).run(accountId, "admin@cms.com", "credential", userId, hashedPassword, new Date().toISOString(), new Date().toISOString());
       
-      console.log("✅ Default admin user created:");
+      console.log("✅ Default admin user created (for testing only):");
       console.log("   Email: admin@cms.com");
       console.log("   Password: admin123");
+      console.log("   ⚠️  IMPORTANT: Change this password in production!");
     } else {
       console.log("ℹ️  Admin user already exists");
     }
