@@ -24,7 +24,7 @@ export function ImproveContentTab({
   onUsageUpdate
 }: ImproveContentTabProps) {
   const [improvementType, setImprovementType] = useState<"grammar" | "clarity" | "engagement" | "seo" | "all">("all")
-  const [targetTone, setTargetTone] = useState("")
+  const [targetTone, setTargetTone] = useState("none")
   const [isLoading, setIsLoading] = useState(false)
   const [improvedContent, setImprovedContent] = useState("")
   const [analysis, setAnalysis] = useState<{
@@ -46,7 +46,7 @@ export function ImproveContentTab({
   }
 
   const toneOptions = [
-    "", "formal", "casual", "professional", "marketing", "academic", "friendly"
+    "formal", "casual", "professional", "marketing", "academic", "friendly"
   ]
 
   const analyzeCurrentContent = () => {
@@ -95,7 +95,7 @@ export function ImproveContentTab({
           content: content.trim(),
           contentType,
           improvementType,
-          targetTone: targetTone || undefined,
+          targetTone: targetTone && targetTone !== "none" ? targetTone : undefined,
         }),
       })
 
@@ -221,8 +221,8 @@ export function ImproveContentTab({
               <SelectValue placeholder="Keep current tone" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Keep current tone</SelectItem>
-              {toneOptions.slice(1).map((tone) => (
+              <SelectItem value="none">Keep current tone</SelectItem>
+              {toneOptions.map((tone) => (
                 <SelectItem key={tone} value={tone}>
                   <span className="capitalize">{tone}</span>
                 </SelectItem>

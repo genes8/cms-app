@@ -71,22 +71,22 @@ export function AIAssistantPanel({
       
       <CardContent className="flex-1 flex flex-col p-3">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
-          <TabsList className="grid w-full grid-cols-4 mb-3">
-            <TabsTrigger value="generate" className="text-xs">
-              <Wand2 className="h-3 w-3 mr-1" />
-              Generate
+          <TabsList className="grid w-full grid-cols-4 mb-3 h-auto">
+            <TabsTrigger value="generate" className="text-xs px-1 py-2 flex flex-col items-center gap-1">
+              <Wand2 className="h-3 w-3" />
+              <span className="text-xs leading-none">Generate</span>
             </TabsTrigger>
-            <TabsTrigger value="improve" className="text-xs">
-              <Sparkles className="h-3 w-3 mr-1" />
-              Improve
+            <TabsTrigger value="improve" className="text-xs px-1 py-2 flex flex-col items-center gap-1">
+              <Sparkles className="h-3 w-3" />
+              <span className="text-xs leading-none">Improve</span>
             </TabsTrigger>
-            <TabsTrigger value="seo" className="text-xs">
-              <Search className="h-3 w-3 mr-1" />
-              SEO
+            <TabsTrigger value="seo" className="text-xs px-1 py-2 flex flex-col items-center gap-1">
+              <Search className="h-3 w-3" />
+              <span className="text-xs leading-none">SEO</span>
             </TabsTrigger>
-            <TabsTrigger value="templates" className="text-xs">
-              <FileText className="h-3 w-3 mr-1" />
-              Templates
+            <TabsTrigger value="templates" className="text-xs px-1 py-2 flex flex-col items-center gap-1">
+              <FileText className="h-3 w-3" />
+              <span className="text-xs leading-none">Templates</span>
             </TabsTrigger>
           </TabsList>
           
