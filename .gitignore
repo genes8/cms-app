@@ -44,6 +44,8 @@ Thumbs.db
 # Database
 *.sqlite
 *.db
+*.db-shm
+*.db-wal
 
 # Logs
 logs

@@ -23,7 +23,11 @@ export default function CMSApp() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    setContent(contentStore.getAllContent())
+    const loadContent = async () => {
+      const contentData = await contentStore.getAllContent()
+      setContent(contentData)
+    }
+    loadContent()
   }, [])
 
   const handleLogin = (loggedInUser: User) => {
@@ -66,21 +70,31 @@ export default function CMSApp() {
     role: ((session.user as any).role as "admin" | "editor") || "editor"
   }
 
-  const handleSaveContent = (contentData: Omit<ContentItem, "id" | "createdAt" | "updatedAt">) => {
-    if (editingContent) {
-      contentStore.updateContent(editingContent.id, contentData)
-    } else {
-      contentStore.createContent(contentData)
+  const handleSaveContent = async (contentData: Omit<ContentItem, "id" | "createdAt" | "updatedAt">) => {
+    try {
+      if (editingContent) {
+        await contentStore.updateContent(editingContent.id, contentData)
+      } else {
+        await contentStore.createContent(contentData)
+      }
+      const updatedContent = await contentStore.getAllContent()
+      setContent(updatedContent)
+      setEditingContent(null)
+      setActiveSection("content")
+    } catch (error) {
+      console.error('Failed to save content:', error)
     }
-    setContent(contentStore.getAllContent())
-    setEditingContent(null)
-    setActiveSection("content")
   }
 
-  const handleDeleteContent = (id: string) => {
-    contentStore.deleteContent(id)
-    setContent(contentStore.getAllContent())
-    setEditingContent(null)
+  const handleDeleteContent = async (id: string) => {
+    try {
+      await contentStore.deleteContent(id)
+      const updatedContent = await contentStore.getAllContent()
+      setContent(updatedContent)
+      setEditingContent(null)
+    } catch (error) {
+      console.error('Failed to delete content:', error)
+    }
   }
 
   const handleEditContent = (item: ContentItem) => {
@@ -110,8 +124,10 @@ export default function CMSApp() {
   const renderContent = () => {
     switch (activeSection) {
       case "dashboard":
-        const publishedCount = content.filter((item) => item.status === "published").length
-        const draftCount = content.filter((item) => item.status === "draft").length
+        // Ensure content is always an array before filtering
+        const contentArray = Array.isArray(content) ? content : []
+        const publishedCount = contentArray.filter((item) => item.status === "published").length
+        const draftCount = contentArray.filter((item) => item.status === "draft").length
 
         return (
           <div className="space-y-6">
@@ -132,7 +148,7 @@ export default function CMSApp() {
                   <FileText className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold text-card-foreground">{content.length}</div>
+                  <div className="text-2xl font-bold text-card-foreground">{contentArray.length}</div>
                   <p className="text-xs text-muted-foreground">Content items created</p>
                 </CardContent>
               </Card>

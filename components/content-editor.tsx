@@ -8,7 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { ContentItem } from "@/lib/content-store"
-import { Save, Eye, Trash2 } from "lucide-react"
+import { AIAssistantPanel } from "@/components/ai-assistant-panel"
+import { Save, Eye, Trash2, Sparkles } from "lucide-react"
 
 interface ContentEditorProps {
   content?: ContentItem
@@ -24,6 +25,10 @@ export function ContentEditor({ content, onSave, onDelete, onPreview }: ContentE
   const [status, setStatus] = useState<"draft" | "published">(content?.status || "draft")
   const [tags, setTags] = useState(content?.tags?.join(", ") || "")
   const [slug, setSlug] = useState(content?.slug || "")
+  const [isAIAssistantVisible, setIsAIAssistantVisible] = useState(false)
+  const [metaTitle, setMetaTitle] = useState("")
+  const [metaDescription, setMetaDescription] = useState("")
+  const [seoKeywords, setSeoKeywords] = useState<string[]>([])
 
   const handleSave = () => {
     const contentData = {
@@ -62,25 +67,44 @@ export function ContentEditor({ content, onSave, onDelete, onPreview }: ContentE
     }
   }
 
+  const handleAIContentUpdate = (newContent: string) => {
+    setContentText(newContent)
+  }
+
+  const handleSEOUpdate = (seo: { title: string; description: string; keywords: string[] }) => {
+    setMetaTitle(seo.title)
+    setMetaDescription(seo.description)
+    setSeoKeywords(seo.keywords)
+  }
+
   return (
-    <Card className="bg-card">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-card-foreground">{content ? "Edit Content" : "Create New Content"}</CardTitle>
-        <div className="flex gap-2">
-          {content && onPreview && (
-            <Button variant="outline" size="sm" onClick={handlePreview}>
-              <Eye className="h-4 w-4 mr-2" />
-              Preview
+    <div className="flex gap-4 h-full">
+      <Card className="bg-card flex-1">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle className="text-card-foreground">{content ? "Edit Content" : "Create New Content"}</CardTitle>
+          <div className="flex gap-2">
+            <Button 
+              variant={isAIAssistantVisible ? "default" : "outline"} 
+              size="sm" 
+              onClick={() => setIsAIAssistantVisible(!isAIAssistantVisible)}
+            >
+              <Sparkles className="h-4 w-4 mr-2" />
+              AI Assistant
             </Button>
-          )}
-          {content && onDelete && (
-            <Button variant="destructive" size="sm" onClick={() => onDelete(content.id)}>
-              <Trash2 className="h-4 w-4 mr-2" />
-              Delete
-            </Button>
-          )}
-        </div>
-      </CardHeader>
+            {content && onPreview && (
+              <Button variant="outline" size="sm" onClick={handlePreview}>
+                <Eye className="h-4 w-4 mr-2" />
+                Preview
+              </Button>
+            )}
+            {content && onDelete && (
+              <Button variant="destructive" size="sm" onClick={() => onDelete(content.id)}>
+                <Trash2 className="h-4 w-4 mr-2" />
+                Delete
+              </Button>
+            )}
+          </div>
+        </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
@@ -159,13 +183,72 @@ export function ContentEditor({ content, onSave, onDelete, onPreview }: ContentE
               </Badge>
             )}
             {status === "draft" && <Badge variant="secondary">Draft</Badge>}
+            {isAIAssistantVisible && (
+              <Badge variant="outline" className="text-xs">
+                <Sparkles className="h-3 w-3 mr-1" />
+                AI Enabled
+              </Badge>
+            )}
           </div>
           <Button onClick={handleSave} className="bg-primary text-primary-foreground hover:bg-primary/90">
             <Save className="h-4 w-4 mr-2" />
             Save Content
           </Button>
         </div>
+
+        {/* SEO Fields */}
+        {(metaTitle || metaDescription || seoKeywords.length > 0) && (
+          <div className="space-y-3 pt-4 border-t">
+            <h4 className="text-sm font-medium text-card-foreground">SEO Information</h4>
+            
+            {metaTitle && (
+              <div>
+                <label className="text-sm font-medium text-card-foreground mb-2 block">Meta Title</label>
+                <Input
+                  value={metaTitle}
+                  onChange={(e) => setMetaTitle(e.target.value)}
+                  className="bg-input"
+                  readOnly
+                />
+              </div>
+            )}
+            
+            {metaDescription && (
+              <div>
+                <label className="text-sm font-medium text-card-foreground mb-2 block">Meta Description</label>
+                <Textarea
+                  value={metaDescription}
+                  onChange={(e) => setMetaDescription(e.target.value)}
+                  className="bg-input min-h-[60px]"
+                  readOnly
+                />
+              </div>
+            )}
+            
+            {seoKeywords.length > 0 && (
+              <div>
+                <label className="text-sm font-medium text-card-foreground mb-2 block">SEO Keywords</label>
+                <div className="flex flex-wrap gap-2">
+                  {seoKeywords.map((keyword, index) => (
+                    <Badge key={index} variant="secondary">{keyword}</Badge>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </CardContent>
     </Card>
+
+    {/* AI Assistant Panel */}
+    <AIAssistantPanel
+      content={contentText}
+      contentType={type}
+      onContentUpdate={handleAIContentUpdate}
+      onSEOUpdate={handleSEOUpdate}
+      isVisible={isAIAssistantVisible}
+      onToggle={() => setIsAIAssistantVisible(!isAIAssistantVisible)}
+    />
+  </div>
   )
 }

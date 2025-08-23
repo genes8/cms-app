@@ -1,14 +1,14 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { contentStore } from "@/lib/content-store"
+import { DatabaseContentService } from "@/lib/database"
+import { validateUpdateContent, formatValidationErrors } from "@/lib/validation"
 
 // GET /api/content/[slug] - Get content by slug
 export async function GET(request: NextRequest, { params }: { params: { slug: string } }) {
   try {
     const { slug } = params
-    const content = contentStore.getAllContent()
-    const item = content.find((c) => c.slug === slug && c.status === "published")
+    const item = DatabaseContentService.getContentBySlug(slug)
 
-    if (!item) {
+    if (!item || item.status !== "published") {
       return NextResponse.json(
         {
           success: false,
@@ -18,15 +18,30 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
       )
     }
 
+    // Convert to client format
+    const clientContent = {
+      id: item.id,
+      title: item.title,
+      content: item.content,
+      type: item.type,
+      status: item.status,
+      createdAt: item.created_at,
+      updatedAt: item.updated_at,
+      tags: item.tags || [],
+      slug: item.slug
+    }
+
     return NextResponse.json({
       success: true,
-      data: item,
+      data: clientContent,
     })
   } catch (error) {
+    console.error('Content fetch by slug error:', error)
     return NextResponse.json(
       {
         success: false,
         error: "Failed to fetch content",
+        details: error instanceof Error ? error.message : 'Unknown error'
       },
       { status: 500 },
     )
@@ -37,9 +52,36 @@ export async function GET(request: NextRequest, { params }: { params: { slug: st
 export async function PUT(request: NextRequest, { params }: { params: { slug: string } }) {
   try {
     const { slug } = params
+    
+    // Validate slug parameter
+    if (!slug || typeof slug !== 'string' || slug.trim().length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Invalid slug parameter",
+        },
+        { status: 400 },
+      )
+    }
+    
     const body = await request.json()
-    const content = contentStore.getAllContent()
-    const item = content.find((c) => c.slug === slug)
+    
+    // Validate request body
+    const validationResult = validateUpdateContent(body)
+    
+    if (!validationResult.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Invalid content data",
+          validation: formatValidationErrors(validationResult.error)
+        },
+        { status: 400 }
+      )
+    }
+    
+    const data = validationResult.data
+    const item = DatabaseContentService.getContentBySlug(slug)
 
     if (!item) {
       return NextResponse.json(
@@ -51,17 +93,45 @@ export async function PUT(request: NextRequest, { params }: { params: { slug: st
       )
     }
 
-    const updatedContent = contentStore.updateContent(item.id, body)
+    const updatedContent = DatabaseContentService.updateContent(item.id, data)
+
+    if (!updatedContent) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Failed to update content",
+        },
+        { status: 500 },
+      )
+    }
+
+    // Convert to client format
+    const clientContent = {
+      id: updatedContent.id,
+      title: updatedContent.title,
+      content: updatedContent.content,
+      type: updatedContent.type,
+      status: updatedContent.status,
+      createdAt: updatedContent.created_at,
+      updatedAt: updatedContent.updated_at,
+      publishedAt: updatedContent.published_at,
+      tags: updatedContent.tags || [],
+      slug: updatedContent.slug,
+      excerpt: updatedContent.excerpt,
+      authorId: updatedContent.author_id
+    }
 
     return NextResponse.json({
       success: true,
-      data: updatedContent,
+      data: clientContent,
     })
   } catch (error) {
+    console.error('Content update error:', error)
     return NextResponse.json(
       {
         success: false,
         error: "Failed to update content",
+        details: error instanceof Error ? error.message : 'Unknown error'
       },
       { status: 500 },
     )
@@ -72,8 +142,7 @@ export async function PUT(request: NextRequest, { params }: { params: { slug: st
 export async function DELETE(request: NextRequest, { params }: { params: { slug: string } }) {
   try {
     const { slug } = params
-    const content = contentStore.getAllContent()
-    const item = content.find((c) => c.slug === slug)
+    const item = DatabaseContentService.getContentBySlug(slug)
 
     if (!item) {
       return NextResponse.json(
@@ -85,7 +154,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { slug:
       )
     }
 
-    const deleted = contentStore.deleteContent(item.id)
+    const deleted = DatabaseContentService.deleteContent(item.id)
 
     if (!deleted) {
       return NextResponse.json(
@@ -102,10 +171,12 @@ export async function DELETE(request: NextRequest, { params }: { params: { slug:
       message: "Content deleted successfully",
     })
   } catch (error) {
+    console.error('Content deletion error:', error)
     return NextResponse.json(
       {
         success: false,
         error: "Failed to delete content",
+        details: error instanceof Error ? error.message : 'Unknown error'
       },
       { status: 500 },
     )

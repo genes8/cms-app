@@ -15,6 +15,7 @@ const db = new Database("./cms.db")
 // Better Auth configuration
 export const auth = betterAuth({
   database: db,
+  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
   // Add trusted origins for CORS
   trustedOrigins: [
     "http://localhost:3000",
@@ -29,17 +30,14 @@ export const auth = betterAuth({
     autoSignIn: true,
     requireEmailVerification: false
   },
-  // Social providers (optional - configure in environment variables)
   socialProviders: {
     github: {
-      clientId: process.env.GITHUB_CLIENT_ID || "",
-      clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
-      enabled: !!process.env.GITHUB_CLIENT_ID
+      clientId: process.env.GITHUB_CLIENT_ID as string,
+      clientSecret: process.env.GITHUB_CLIENT_SECRET as string
     },
     google: {
-      clientId: process.env.GOOGLE_CLIENT_ID || "",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
-      enabled: !!process.env.GOOGLE_CLIENT_ID
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string
     }
   },
   // Add user fields for role-based access
@@ -56,10 +54,6 @@ export const auth = betterAuth({
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
     updateAge: 60 * 60 * 24 // 24 hours
-  },
-  // Advanced configuration
-  advanced: {
-    // Configuration for advanced features
   }
 })
 

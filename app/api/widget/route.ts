@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { contentStore } from "@/lib/content-store"
+import { DatabaseContentService } from "@/lib/database"
 
 // GET /api/widget - Get widget JavaScript code
 export async function GET(request: NextRequest) {
@@ -18,10 +18,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const content = contentStore.getAllContent()
-    const item = content.find((c) => c.slug === slug && c.status === "published")
+    const item = DatabaseContentService.getContentBySlug(slug)
 
-    if (!item) {
+    if (!item || item.status !== "published") {
       return NextResponse.json(
         {
           success: false,
