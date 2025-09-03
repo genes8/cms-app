@@ -297,32 +297,188 @@ AI_MONTHLY_COST_LIMIT=100.00
 
 ---
 
-## 📅 **Predlog Timeline-a**
+---
 
-### **Week 1-2: Foundation**
+## 🔐 **FAZA 7: Advanced Better Auth Integration**
+**Prioritet: VISOK** - Proširene sigurnosne funkcionalnosti i korisni doživljaj
+
+### **7.1 Two-Factor Authentication (2FA)**
+- **TOTP Support**: Google Authenticator, Authy kompatibilnost
+- **SMS 2FA**: Twilio integracija za SMS kodove
+- **Backup codes**: Recovery kodovi za slučaj gubitka uređaja
+- **UI komponente**: 2FA setup wizard, QR kod generator
+- **Session management**: Enforced 2FA za admin role
+- **API endpoints**: `/api/auth/2fa/setup`, `/api/auth/2fa/verify`
+
+### **7.2 Rate Limiting & Brute Force Protection**
+- **Login attempts**: Ograničavanje broja pokušaja po IP/email
+- **Captcha integration**: reCAPTCHA za sumnjive aktivnosti
+- **IP blocking**: Automatic temporary IP bans
+- **Account lockout**: Temporary account suspension
+- **Monitoring**: Real-time alerts za security events
+- **Whitelist functionality**: Trusted IP addresses
+
+### **7.3 Password Policies & Security**
+- **Password strength**: Configurable password requirements
+- **Password history**: Prevent reusing last N passwords
+- **Password expiration**: Force password change after X days
+- **Breach detection**: Check against HaveIBeenPwned database
+- **Secure password reset**: Time-limited, single-use tokens
+- **Password strength meter**: Real-time UI feedback
+
+### **7.4 Session Management Enhancements**
+- **Multi-device sessions**: Manage sessions across devices
+- **Session limits**: Maximum concurrent sessions per user
+- **Device fingerprinting**: Track and identify devices
+- **Suspicious activity detection**: Unusual location/device alerts
+- **Remote logout**: Force logout from all devices
+- **Session analytics**: Login history, device info
+
+### **7.5 Magic Link Authentication**
+- **Passwordless login**: Email-based authentication
+- **Time-limited links**: Configurable expiration
+- **One-time use**: Single use magic links
+- **Custom email templates**: Branded magic link emails
+- **Fallback options**: Email + password as backup
+- **Mobile-friendly**: Optimized for mobile devices
+
+### **7.6 Admin Panel & User Management**
+- **User administration**: CRUD operations za admins
+- **Role management**: Dynamic role assignment
+- **Permission matrix**: Granular permission control
+- **User activity logs**: Comprehensive audit trail
+- **Bulk operations**: Mass user management actions
+- **User search & filtering**: Advanced user discovery
+- **Account status management**: Enable/disable accounts
+
+### **7.7 Social Provider Extensions**
+- **Additional providers**: Twitter/X, Facebook, LinkedIn, Discord
+- **Provider-specific data**: Import profile information
+- **Account linking**: Connect multiple social accounts
+- **Provider switching**: Migrate between providers
+- **Custom OAuth scopes**: Request specific permissions
+- **Provider fallback**: Handle provider outages
+
+### **7.8 Email Verification & Notifications**
+- **Email verification**: Required email confirmation
+- **Email templates**: Custom branded emails
+- **Notification preferences**: User-configurable alerts
+- **Welcome emails**: Onboarding email sequences
+- **Security notifications**: Login alerts, password changes
+- **Email delivery tracking**: Monitor email delivery status
+
+### **7.9 API Security & Tokens**
+- **JWT token management**: Refresh token rotation
+- **API key authentication**: Service-to-service auth
+- **Scope-based access**: Fine-grained API permissions
+- **Token introspection**: Validate and inspect tokens
+- **Rate limiting per API key**: Resource usage control
+- **API audit logging**: Track API usage patterns
+
+### **7.10 Compliance & Privacy Features**
+- **GDPR compliance**: Data export/deletion tools
+- **Privacy controls**: User data management
+- **Consent management**: Track user consents
+- **Data retention policies**: Automatic data cleanup
+- **Privacy dashboard**: User privacy controls
+- **Anonymization tools**: Remove personal data
+
+---
+
+## 📅 **UPDATED Timeline - Better Auth First Approach**
+
+### **Week 1-2: Foundation (COMPLETED)**
 - ✅ Database migration (Task 1.1) - COMPLETED
 - ✅ AI integration setup (Task 2.1) - COMPLETED
-- Basic security measures
+- ✅ Basic email/password auth - COMPLETED
+- ✅ GitHub & Google social auth - COMPLETED
 
-### **Week 3-4: MVP Features**
-- ✅ Enhanced Content API (Task 1.2) - COMPLETED
-- ✅ Basic AI copywriter (Task 2.2) - COMPLETED
-- Content types system (Task 1.3)
+### **Week 3-4: Critical Auth Features**
+- ❗ **Apple Social Provider** - OBAVEZNO
+- ❗ **Email Verification & Password Reset** - OBAVEZNO
+- ❗ **Extended User Schema** - Foundation za sve ostalo
+- 🛠️ **Enhanced Content API** (Task 1.2) - COMPLETED but needs integration with new auth
 
-### **Week 5-6: Polish & Testing**
-- Media management (Task 1.4)
-- Enhanced widget system (Task 3.1)
-- Testing & bug fixes
+### **Week 5-6: Security & Multi-Tenancy Foundation**
+- ❗ **Email OTP Authentication** - OBAVEZNO
+- ❗ **Captcha Protection** - OBAVEZNO
+- ❗ **Multi-Session Support** - OBAVEZNO
+- ❗ **Organization/Multi-Tenancy Plugin** - OBAVEZNO (Start)
+- 🛠️ Rate limiting & brute force protection
 
-### **Month 2: Advanced Features**
-- Complete AI features (Task 2.3)
-- Advanced integrations (Tasks 3.2-3.4)
-- Analytics implementation
+### **Week 7-8: Admin & API Management**
+- ❗ **Organization/Multi-Tenancy Plugin** - OBAVEZNO (Complete)
+- ❗ **Admin Plugin** - OBAVEZNO
+- ❗ **API Key Management** - OBAVEZNO
+- 🛠️ Content types system (Task 1.3) - Integrate with organizations
 
-### **Month 3: Production Ready**
-- Security hardening (Phase 5)
-- Performance optimization
-- Documentation & deployment
+### **Week 9-10: Payment Integration**
+- ❗ **Payment Integration (Stripe)** - OBAVEZNO
+- 🛠️ Subscription management UI
+- 🛠️ Usage limits based on plans
+- 🛠️ Billing dashboard
+
+### **Month 2: Advanced Features & Polish**
+- 🛠️ **Custom Hooks System** - Preporučeno
+- 🛠️ Two-Factor Authentication
+- 🛠️ Media management (Task 1.4)
+- 🛠️ Enhanced widget system (Task 3.1)
+- 🛠️ Complete AI features (Task 2.3)
+
+### **Month 3: Enterprise & Compliance**
+- 🛠️ **SSO Support** - Za razmotriti
+- 🛠️ **JWT Tokens** - Za razmotriti
+- 🛠️ **Have I Been Pwned Integration** - Za razmotriti
+- 🛠️ GDPR compliance tools
+- 🛠️ Advanced integrations (Tasks 3.2-3.4)
+
+### **Month 4: Production Ready**
+- 🛠️ Security hardening (Phase 5)
+- 🛠️ Performance optimization
+- 🛠️ Documentation & deployment
+- 🛠️ Load testing & monitoring
+
+### **🚨 IMMEDIATE ACTION REQUIRED:**
+
+**This Week (Week 3):**
+1. **Apple Social Provider** - Setup Apple Developer account, configure OAuth
+2. **Email Verification** - Enable email verification in Better Auth config
+3. **Extended User Schema** - Add plan, preferences, lastAccessedProject fields
+
+**Next Week (Week 4):**
+1. **Email OTP** - Implement passwordless login option
+2. **Captcha Protection** - Setup reCAPTCHA integration
+3. **Multi-Session Support** - Allow multiple concurrent sessions
+
+**Critical Path Dependencies:**
+- **Organization plugin** je prerequisite za payment integration
+- **API Key management** je prerequisite za external integrations
+- **Admin plugin** je prerequisite za user management dashboard
+- **Payment integration** je prerequisite za production launch
+
+### **📊 Success Metrics - Updated:**
+
+**Week 4 Goals:**
+- Apple login functional
+- Email verification mandatory
+- User schema extended with SaaS fields
+
+**Week 6 Goals:**
+- Multi-tenancy working
+- Captcha protecting all auth flows
+- Email OTP as passwordless option
+
+**Week 10 Goals:**
+- Payment integration complete
+- Subscription plans functional
+- Admin interface operational
+
+**Month 2 Goals:**
+- Custom business logic via hooks
+- Advanced security features active
+- Media management integrated
+
+**🔥 PRIORITY SHIFT**: Better Auth advanced features su pomerene na vrh prioriteta jer su foundation za SaaS model. Bez njih, ne možemo imati pravi multi-tenant CMS sa subscription modelom.
 
 ---
 
@@ -353,4 +509,690 @@ AI_MONTHLY_COST_LIMIT=100.00
 
 ---
 
-**Sledeći korak**: Odaberite koju fazu/task želite da prioritizujemo i počnemo implementaciju! 🚀
+## 🔍 **ANALIZA TRENUTNOG PLANA vs PREPORUČENE BETTER AUTH FUNKCIONALNOSTI**
+
+### **✅ TRENUTNO IMPLEMENTIRANO:**
+- ✅ Email & Password Authentication - COMPLETED
+- ✅ GitHub Social Provider - COMPLETED
+- ✅ Google Social Provider - COMPLETED
+- ✅ Basic Session Management - COMPLETED
+- ✅ Role-based Access Control (admin/editor) - COMPLETED
+- ✅ SQLite Database Integration - COMPLETED
+
+### **❌ NEDOSTAJE - OBAVEZNE FUNKCIONALNOSTI:**
+
+#### **🍎 1. Apple Social Provider (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add Apple provider
+socialProviders: {
+  github: { /* existing */ },
+  google: { /* existing */ },
+  apple: {
+    clientId: process.env.APPLE_CLIENT_ID as string,
+    clientSecret: process.env.APPLE_CLIENT_SECRET as string,
+    // Apple requires additional configuration
+    teamId: process.env.APPLE_TEAM_ID as string,
+    keyId: process.env.APPLE_KEY_ID as string,
+    privateKey: process.env.APPLE_PRIVATE_KEY as string
+  }
+}
+```
+
+#### **📧 2. Email Verification & Password Reset (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Enable email verification
+emailAndPassword: {
+  enabled: true,
+  autoSignIn: false, // Change to require verification first
+  requireEmailVerification: true, // Enable email verification
+  sendResetPassword: async ({ user, url }) => {
+    // Custom password reset email logic
+    await sendEmail({
+      to: user.email,
+      subject: "Reset Your Password",
+      html: `<a href="${url}">Reset Password</a>`
+    })
+  }
+}
+```
+
+#### **🔢 3. Email OTP (One-Time Password) (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add Email OTP plugin
+import { emailOTP } from "better-auth/plugins/email-otp"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    emailOTP({
+      async sendOTP({ email, otp }) {
+        await sendEmail({
+          to: email,
+          subject: "Your Login Code",
+          html: `Your verification code is: <strong>${otp}</strong>`
+        })
+      },
+      expiresIn: 60 * 5, // 5 minutes
+      maxAttempts: 3
+    })
+  ]
+})
+```
+
+#### **🤖 4. Captcha Protection (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add Captcha plugin
+import { captcha } from "better-auth/plugins/captcha"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    captcha({
+      provider: "recaptcha", // or "turnstile", "hcaptcha"
+      siteKey: process.env.RECAPTCHA_SITE_KEY as string,
+      secretKey: process.env.RECAPTCHA_SECRET_KEY as string,
+      triggerOn: ["signUp", "signIn", "resetPassword"]
+    })
+  ]
+})
+```
+
+#### **🏢 5. Organization/Multi-Tenancy Plugin (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add Organization plugin
+import { organization } from "better-auth/plugins/organization"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    organization({
+      allowUserToCreateOrganization: true,
+      organizationLimit: 5, // Limit organizations per user
+      roleSchema: {
+        owner: ["create", "read", "update", "delete", "manage"],
+        admin: ["create", "read", "update", "delete"],
+        editor: ["create", "read", "update"],
+        viewer: ["read"]
+      }
+    })
+  ]
+})
+```
+
+#### **👨‍💼 6. Admin Plugin (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add Admin plugin
+import { admin } from "better-auth/plugins/admin"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    admin({
+      impersonationSessionDuration: 60 * 60, // 1 hour
+      disableSignUp: false, // Allow admin to create users
+      adminEmails: ["admin@cms.com"] // Auto-admin emails
+    })
+  ]
+})
+```
+
+#### **🔑 7. API Key Management (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add API Key plugin
+import { apiKey } from "better-auth/plugins/api-key"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    apiKey({
+      prefix: "cms_",
+      expiresIn: 60 * 60 * 24 * 365, // 1 year
+      allowMultiple: true, // Multiple keys per user
+      rateLimit: {
+        window: 60 * 60, // 1 hour
+        max: 1000 // 1000 requests per hour
+      }
+    })
+  ]
+})
+```
+
+#### **💳 8. Payment Integration (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add Stripe billing plugin
+import { stripeBilling } from "better-auth/plugins/stripe-billing"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    stripeBilling({
+      stripeSecretKey: process.env.STRIPE_SECRET_KEY as string,
+      stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY as string,
+      webhookSecret: process.env.STRIPE_WEBHOOK_SECRET as string,
+      plans: {
+        free: {
+          name: "Free Plan",
+          price: 0,
+          features: ["5 content items", "Basic support"]
+        },
+        pro: {
+          name: "Pro Plan",
+          price: 29,
+          stripePriceId: "price_xxx",
+          features: ["Unlimited content", "Priority support", "API access"]
+        }
+      }
+    })
+  ]
+})
+```
+
+#### **🔗 9. Multi-Session Support (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add Multi-Session plugin
+import { multiSession } from "better-auth/plugins/multi-session"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    multiSession({
+      maximumSessions: 5, // Max 5 concurrent sessions
+      sessionStorage: "database" // Store in database
+    })
+  ]
+})
+```
+
+### **🔄 PREPORUČENE FUNKCIONALNOSTI - VISOK PRIORITET:**
+
+#### **🪝 Custom Hooks System**
+```typescript
+// lib/auth-hooks.ts
+export const authHooks = {
+  before: {
+    signUp: async (user) => {
+      // Check if user limit reached for organization
+      console.log(`User ${user.email} attempting to sign up`)
+    },
+    createContent: async (user, content) => {
+      // Enforce content creation limits based on plan
+      const plan = await getUserPlan(user.id)
+      if (plan === 'free' && await getContentCount(user.id) >= 5) {
+        throw new Error('Content limit reached. Upgrade to Pro.')
+      }
+    }
+  },
+  after: {
+    signUp: async (user) => {
+      // Send welcome email, create default organization
+      await createDefaultOrganization(user.id)
+      await sendWelcomeEmail(user.email)
+    }
+  }
+}
+```
+
+#### **📊 Extended User & Session Schema**
+```typescript
+// lib/auth.ts - Extend user schema
+user: {
+  additionalFields: {
+    role: {
+      type: "string",
+      defaultValue: "editor",
+      required: false
+    },
+    plan: {
+      type: "string",
+      defaultValue: "free",
+      required: false
+    },
+    lastAccessedProject: {
+      type: "string",
+      required: false
+    },
+    contentContributorRole: {
+      type: "string",
+      defaultValue: "contributor",
+      required: false
+    },
+    preferences: {
+      type: "json",
+      required: false
+    }
+  }
+}
+```
+
+### **🤔 ZA RAZMOTRITI - SREDNJI PRIORITET:**
+
+#### **🔐 Two-Factor Authentication**
+- **Razlog za implementaciju**: Dodatna sigurnost za admin naloge
+- **Implementacija**: TOTP + backup kodovi + trusted devices
+
+#### **🕵️ Have I Been Pwned Integration**
+- **Razlog za implementaciju**: Sprečavanje korišćenja kompromitovanih password-a
+- **Implementacija**: Check protiv breach database
+
+#### **🔗 Single Sign-On (SSO)**
+- **Razlog za implementaciju**: Enterprise klijenti očekuju SSO
+- **Implementacija**: OpenID Connect, SAML 2.0 support
+
+#### **🎫 JWT Tokens**
+- **Razlog za implementaciju**: Integracija sa external servisima
+- **Implementacija**: JWT endpoint + JWKS for verification
+
+### **📝 NEDOSTAJU U NAŠEM PLANU - KRITIČNE DODATKE:**
+
+1. **Apple Social Provider** - Eksplicitno traženo
+2. **Email Verification System** - Obavezno za produkciju
+3. **Email OTP Authentication** - Passwordless opcija
+4. **Organization/Multi-tenancy** - Temelj za SaaS model
+5. **Payment Integration** - Osnova za monetizaciju
+6. **API Key Management** - Potrebno za programmatic access
+7. **Admin Management Interface** - User management za admins
+8. **Captcha Protection** - Zaštita od bot napada
+
+### **🚨 ACTION ITEMS - Šta treba dodati u plan:**
+
+1. **Reorganizovati prioritete** - Pomeriti obavezne Better Auth funkcionalnosti u FAZU 1
+2. **Dodati Apple provider** - Kao treći social provider
+3. **Implementirati email verification** - Pre bilo koje druge funkcionalnosti
+4. **Dodati Organization plugin** - Foundation za multi-tenancy
+5. **Integrisati payment system** - Stripe plugin za subscriptions
+6. **Kreirati admin interface** - Za user management
+7. **Dodati API key management** - Za programmatic access
+8. **Implementirati Email OTP** - Kao passwordless opcija
+
+**Zaključak**: Naš trenutni plan pokriva osnovne funkcionalnosti, ali nedostaju ključne enterprise/SaaS funkcionalnosti koje su označene kao obavezne. Trebamo reorganizovati prioritete i dodati missing critical features.
+
+### **🎯 UPDATED Priority Matrix za Better Auth Features:**
+
+| Feature | Prioritet | Kompleksnost | Impact | Timeline | Status |
+|---------|-----------|--------------|--------|----------|--------|
+| **OBAVEZNE FUNKCIONALNOSTI** |
+| Apple Social Provider | 🔥 KRITIČAN | 🟡 Srednji | 🟢 Visok | Week 4 | ❌ Missing |
+| Email Verification & Reset | 🔥 KRITIČAN | 🟠 Nizak | 🟢 Visok | Week 4 | ❌ Missing |
+| Email OTP Authentication | 🔥 KRITIČAN | 🟡 Srednji | 🟢 Visok | Week 5 | ❌ Missing |
+| Captcha Protection | 🔥 KRITIČAN | 🟠 Nizak | 🟢 Visok | Week 5 | ❌ Missing |
+| Organization/Multi-Tenancy | 🔥 KRITIČAN | 🟢 Visok | 🟢 Visok | Week 6-7 | ❌ Missing |
+| Admin Plugin | 🔥 KRITIČAN | 🟡 Srednji | 🟢 Visok | Week 6 | ❌ Missing |
+| API Key Management | 🔥 KRITIČAN | 🟡 Srednji | 🟢 Visok | Week 7 | ❌ Missing |
+| Payment Integration (Stripe) | 🔥 KRITIČAN | 🟢 Visok | 🟢 Visok | Week 8-9 | ❌ Missing |
+| Multi-Session Support | 🔥 KRITIČAN | 🟠 Nizak | 🟡 Srednji | Week 5 | ❌ Missing |
+| **TRENUTNO IMPLEMENTIRANE** |
+| Rate Limiting & Brute Force | 🟡 SREDNJI | 🟠 Nizak | 🟢 Visok | Week 5 | ✅ Planned |
+| Two-Factor Authentication | 🟡 SREDNJI | 🟡 Srednji | 🟡 Srednji | Week 8 | ✅ Planned |
+| Password Policies | 🟠 NIZAK | 🟠 Nizak | 🟡 Srednji | Week 6 | ✅ Planned |
+| **PREPORUČENE FUNKCIONALNOSTI** |
+| Custom Hooks System | 🟡 SREDNJI | 🟡 Srednji | 🟢 Visok | Month 2 | ❌ Missing |
+| Extended User Schema | 🟡 SREDNJI | 🟠 Nizak | 🟢 Visok | Week 6 | ❌ Missing |
+| Have I Been Pwned | 🟠 NIZAK | 🟠 Nizak | 🟡 Srednji | Month 2 | ❌ Missing |
+| SSO Support | 🟠 NIZAK | 🟢 Visok | 🟢 Visok | Month 3 | ❌ Missing |
+| JWT Tokens | 🟠 NIZAK | 🟡 Srednji | 🟡 Srednji | Month 2 | ❌ Missing |
+
+### **🛠️ Implementacijski Koraci po Prioritetu:**
+
+#### **🔥 FAZA 1: Kritične Sigurnosne Funkcije (Week 5-6)**
+
+**1. Rate Limiting & Brute Force Protection**
+```typescript
+// lib/auth-middleware.ts
+import { betterAuth } from "better-auth"
+import { rateLimit } from "better-auth/plugins/rate-limit"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    rateLimit({
+      window: 60, // 1 minute
+      max: 5, // 5 attempts per minute
+      storage: "database", // Store in SQLite
+      message: "Too many login attempts. Please try again later.",
+      skipOnSuccess: true
+    })
+  ]
+})
+```
+
+**2. Two-Factor Authentication Setup**
+```typescript
+// lib/auth.ts - Update configuration
+import { twoFactor } from "better-auth/plugins/two-factor"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    twoFactor({
+      issuer: "Universal CMS",
+      totpOptions: {
+        period: 30,
+        digits: 6,
+        algorithm: "SHA1"
+      }
+    })
+  ]
+})
+```
+
+**3. Password Policies Implementation**
+```typescript
+// lib/password-policy.ts
+export const passwordPolicy = {
+  minLength: 8,
+  requireUppercase: true,
+  requireLowercase: true,
+  requireNumbers: true,
+  requireSpecialChars: true,
+  preventReuse: 5, // Last 5 passwords
+  maxAge: 90 // days
+}
+```
+
+#### **🟡 FAZA 2: Korisnost i Experience (Week 7-8)**
+
+**4. Enhanced Session Management**
+```typescript
+// lib/session-manager.ts
+export const sessionConfig = {
+  maxConcurrentSessions: 3,
+  deviceFingerprinting: true,
+  suspiciousActivityDetection: true,
+  forceLogoutOnSuspicious: true,
+  sessionActivityLogging: true
+}
+```
+
+**5. Magic Link Authentication**
+```typescript
+// lib/auth.ts - Add magic link support
+import { magicLink } from "better-auth/plugins/magic-link"
+
+export const auth = betterAuth({
+  // ... existing config
+  plugins: [
+    magicLink({
+      expiresIn: 60 * 15, // 15 minutes
+      sendMagicLink: async ({ email, url }) => {
+        // Custom email sending logic
+        await sendEmail({
+          to: email,
+          subject: "Your Magic Login Link",
+          html: `<a href="${url}">Click here to login</a>`
+        })
+      }
+    })
+  ]
+})
+```
+
+#### **🟢 FAZA 3: Administracija i Management (Month 2)**
+
+**6. Admin Panel Development**
+- **User management interface** - CRUD operacije
+- **Role assignment** - Dynamic role management
+- **Activity monitoring** - Real-time user activity
+- **Bulk operations** - Mass user actions
+
+#### **🍎 7. Apple Social Provider Only (OBAVEZNO)**
+```typescript
+// lib/auth.ts - Add only Apple provider
+socialProviders: {
+  github: { /* existing */ },
+  google: { /* existing */ },
+  apple: {
+    clientId: process.env.APPLE_CLIENT_ID as string,
+    clientSecret: process.env.APPLE_CLIENT_SECRET as string,
+    // Apple requires additional configuration
+    teamId: process.env.APPLE_TEAM_ID as string,
+    keyId: process.env.APPLE_KEY_ID as string,
+    privateKey: process.env.APPLE_PRIVATE_KEY as string
+  }
+  // NO Twitter, Discord, LinkedIn - not needed
+}
+```
+
+#### **🟢 FAZA 4: API Security & Compliance (Month 3)**
+
+**8. JWT Token Management**
+```typescript
+// lib/jwt-config.ts
+export const jwtConfig = {
+  accessTokenExpiration: '15m',
+  refreshTokenExpiration: '7d',
+  tokenRotation: true,
+  secureOnly: true,
+  httpOnly: true,
+  sameSite: 'strict'
+}
+```
+
+**9. GDPR Compliance Tools**
+```typescript
+// lib/gdpr-tools.ts
+export class GDPRCompliance {
+  async exportUserData(userId: string) {
+    // Export all user data in JSON format
+  }
+  
+  async deleteUserData(userId: string) {
+    // Complete data deletion with audit trail
+  }
+  
+  async anonymizeUser(userId: string) {
+    // Replace personal data with anonymous identifiers
+  }
+}
+```
+
+### **📝 Required Environment Variables:**
+
+```env
+# Existing
+BETTER_AUTH_SECRET=your-secret-key
+BETTER_AUTH_URL=http://localhost:3000
+GITHUB_CLIENT_ID=your-github-client-id
+GITHUB_CLIENT_SECRET=your-github-client-secret
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+# Apple Provider (OBAVEZNO)
+APPLE_CLIENT_ID=your-apple-client-id
+APPLE_CLIENT_SECRET=your-apple-client-secret
+APPLE_TEAM_ID=your-apple-team-id
+APPLE_KEY_ID=your-apple-key-id
+APPLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----..."
+
+# Email service (for magic links)
+SMTP_HOST=your-smtp-host
+SMTP_PORT=587
+SMTP_USER=your-smtp-user
+SMTP_PASS=your-smtp-password
+
+# SMS service (for 2FA)
+TWILIO_ACCOUNT_SID=your-twilio-sid
+TWILIO_AUTH_TOKEN=your-twilio-token
+TWILIO_PHONE_NUMBER=your-twilio-phone
+
+# Security
+RATE_LIMIT_WINDOW=60
+RATE_LIMIT_MAX=5
+MAX_CONCURRENT_SESSIONS=3
+PASSWORD_MIN_LENGTH=8
+PASSWORD_MAX_AGE_DAYS=90
+```
+
+### **📊 Success Metrics za Better Auth Integration:**
+
+1. **Security Metrics**:
+   - ↓ Reduced brute force attempts (>95%)
+   - ↑ 2FA adoption rate (>60%)
+   - ↓ Account compromise incidents (0)
+
+2. **User Experience Metrics**:
+   - ↑ Login success rate (>98%)
+   - ↓ Password reset requests (<5% monthly)
+   - ↑ User satisfaction with auth flow
+
+3. **Technical Metrics**:
+   - ↓ Auth-related support tickets (<2% total)
+   - ↑ Session security score
+   - ↓ Authentication latency (<200ms)
+
+### **🚀 Quick Wins - First Week Implementation:**
+
+1. **Day 1-2**: Rate limiting setup
+2. **Day 3-4**: Basic password policies
+3. **Day 5-7**: 2FA foundation (TOTP support)
+
+---
+
+## 📝 **EXECUTIVE SUMMARY - PLAN REVISION**
+
+### **🔴 KRITIČNI PROBLEMI SA TRENUTNIM PLANOM:**
+
+1. **Missing SaaS Foundation**: Naš plan ne pokriva ključne SaaS funkcionalnosti
+2. **No Multi-Tenancy**: Bez organization plugin-a, ne možemo imati pravi multi-tenant sistem
+3. **No Payment Integration**: Bez payment sistema, ne možemo monetizovati produkt
+4. **Incomplete Authentication**: Nedostaju obavezne auth funkcionalnosti kao što su email verification
+5. **No API Management**: Bez API key management-a, ne možemo pružiti programmatic access
+
+### **🔄 MAJOR PLAN CHANGES REQUIRED:**
+
+#### **Before (Old Priorities):**
+1. Content Types System
+2. Media Management  
+3. Widget Enhancements
+4. AI Features
+5. Better Auth (basic)
+
+#### **After (New Priorities):**
+1. **Better Auth - Critical SaaS Features** 🔥
+2. **Organization/Multi-Tenancy** 🔥
+3. **Payment Integration** 🔥
+4. **API Key Management** 🔥
+5. Content Types + Media (integrated with orgs)
+
+### **💰 BUSINESS IMPACT:**
+
+**Without These Changes:**
+- ❌ Cannot launch as true SaaS product
+- ❌ No revenue model (no payments)
+- ❌ No multi-tenancy (single-tenant only)
+- ❌ No programmatic access (no API keys)
+- ❌ Security vulnerabilities (no email verification)
+
+**With These Changes:**
+- ✅ Full SaaS capability
+- ✅ Subscription revenue model
+- ✅ Multi-tenant architecture
+- ✅ Enterprise-ready features
+- ✅ Production-grade security
+
+### **🛠️ IMPLEMENTATION STRATEGY:**
+
+#### **Phase 1: Foundation (Week 3-4)**
+```typescript
+// Priority order:
+1. Apple Social Provider (1 day)
+2. Email Verification System (2 days)
+3. Extended User Schema (1 day)
+4. Email OTP Setup (2 days)
+```
+
+#### **Phase 2: Multi-Tenancy (Week 5-7)**
+```typescript
+// Critical for SaaS:
+1. Organization Plugin Setup (3 days)
+2. Role-based Permissions (2 days)
+3. Multi-tenant Content Isolation (3 days)
+4. Admin Interface (2 days)
+```
+
+#### **Phase 3: Monetization (Week 8-10)**
+```typescript
+// Revenue generation:
+1. Stripe Integration (3 days)
+2. Subscription Plans (2 days)
+3. Usage Limits Enforcement (3 days)
+4. Billing Dashboard (2 days)
+```
+
+### **📊 ROI ANALYSIS:**
+
+| Feature | Development Time | Business Value | ROI Score |
+|---------|------------------|----------------|----------|
+| Organization Plugin | 5 days | Multi-tenancy | 🟢 9/10 |
+| Payment Integration | 5 days | Revenue generation | 🟢 10/10 |
+| Apple Social Login | 1 day | User acquisition | 🟡 8/10 |
+| Email Verification | 2 days | Security & trust | 🟢 9/10 |
+| API Key Management | 3 days | Enterprise appeal | 🟡 8/10 |
+| Admin Interface | 2 days | Operational efficiency | 🟡 7/10 |
+
+### **🚀 NEXT STEPS:**
+
+**Immediate (This Week):**
+1. 🔴 Setup Apple Developer account
+2. 🔴 Configure email verification in Better Auth
+3. 🔴 Extend user schema for SaaS fields
+4. 🔴 Setup reCAPTCHA account
+
+**Week 4:**
+1. 🟡 Implement Email OTP
+2. 🟡 Add Captcha protection
+3. 🟡 Setup multi-session support
+4. 🟡 Begin organization plugin integration
+
+**Week 5:**
+1. 🟠 Complete organization plugin
+2. 🟠 Implement admin interface
+3. 🟠 Add API key management
+4. 🟠 Setup Stripe account
+
+### **📝 ENVIRONMENT VARIABLES TO ADD:**
+
+```env
+# Apple Provider
+APPLE_CLIENT_ID=your-apple-client-id
+APPLE_CLIENT_SECRET=your-apple-client-secret
+APPLE_TEAM_ID=your-apple-team-id
+APPLE_KEY_ID=your-apple-key-id
+APPLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----..."
+
+# Email Services
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+
+# Captcha
+RECAPTCHA_SITE_KEY=your-recaptcha-site-key
+RECAPTCHA_SECRET_KEY=your-recaptcha-secret-key
+
+# Stripe
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+
+# SMS (Optional)
+TWILIO_ACCOUNT_SID=your-twilio-sid
+TWILIO_AUTH_TOKEN=your-twilio-token
+TWILIO_PHONE_NUMBER=+1234567890
+```
+
+### **🚨 RISK ASSESSMENT:**
+
+**High Risk (Must Address):**
+- 🔴 Delaying payment integration = No revenue model
+- 🔴 Skipping multi-tenancy = Not a real SaaS product
+- 🔴 Missing email verification = Security vulnerability
+
+**Medium Risk:**
+- 🟡 Apple login missing = Reduced user acquisition
+- 🟡 No API keys = Limited enterprise appeal
+
+**Low Risk:**
+- 🟢 Advanced AI features delay = Feature can wait
+- 🟢 Media management delay = Can use external services
+
+**CONCLUSION**: Naš trenutni plan je bio fokusiran na content management features, ali je zanemarivao SaaS infrastructure. Ova revizija stavlja Better Auth advanced features na vrh prioriteta jer su oni foundation za sve ostalo. Bez njih, imamo samo osnovni CMS, a ne SaaS produkt.
